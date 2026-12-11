@@ -1,0 +1,24 @@
+{
+  "name": "@reviewdebt/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "reviewdebt": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@reviewdebt/core": "*",
+    "@reviewdebt/fixtures": "*",
+    "@reviewdebt/reporters": "*",
+    "commander": "^12.1.0",
+    "simple-git": "4.3.0",
+    "yaml": "^2.5.0"
+  },
+  "devDependencies": {
+    "execa": "^9.5.0"
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reviewdebt.dev/schemas/reviewdebt-report-1.0.0.json",
+  "title": "ReviewDebt Report",
+  "type": "object",
+  "required": [
+    "reviewDebtScore",
+    "estimatedReviewMinutes",
+    "admissibility",
+    "topReasons",
+    "evidenceGaps",
+    "reviewerFocus",
+    "authorNextActions",
+    "checkResults",
+    "scoreBreakdown",
+    "configWarnings",
+    "ignoredPathCount",
+    "jsonSchemaVersion"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "reviewDebtScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "estimatedReviewMinutes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "admissibility": {
+      "enum": [
+        "low",
+        "normal",
+        "needs-evidence",
+        "high"
+      ]
+    },
+    "topReasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 6
+    },
+    "evidenceGaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reviewerFocus": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorNextActions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "checkResults": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/checkResult"
+      }
+    },
+    "scoreBreakdown": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scoreBreakdownEntry"
+      }
+    },
+    "configWarnings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/configWarning"
+      }
+    },
+    "ignoredPathCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "jsonSchemaVersion": {
+      "const": "1.0.0"
+    }
+  },
+  "$defs": {
+    "severity": {
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "evidenceItem": {
+      "type": "object",
+      "required": [
+        "kind",
+        "detail"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "meta": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        }
+      }
+    },
+    "checkResult": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "severity",
+        "scoreImpact",
+        "evidence",
+        "explanation",
+        "reviewerAction",
+        "authorAction"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/severity"
+        },
+        "scoreImpact": {
+          "type": "number",
+          "minimum": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceItem"
+          }
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "reviewerAction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authorAction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "scoreBreakdownEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "rawImpact",
+        "appliedImpact",
+        "capped",
+        "severity"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "rawImpact": {
+          "type": "number",
+          "minimum": 0
+        },
+        "appliedImpact": {
+          "type": "number",
+          "minimum": 0
+        },
+        "capped": {
+          "type": "boolean"
+        },
+        "severity": {
+          "$ref": "#/$defs/severity"
+        }
+      }
+    },
+    "configWarning": {
+      "type": "object",
+      "required": [
+        "kind",
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "unknown-check-id",
+            "unknown-key"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

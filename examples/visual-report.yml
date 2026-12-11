@@ -1,0 +1,45 @@
+name: ReviewDebt visual report
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  visual-report:
+    runs-on: ubuntu-latest
+    steps:
+      # Build only code already present in the trusted base revision.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: tooling
+          persist-credentials: false
+      # The merge checkout supplies both histories. The tool reads this tree as data.
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build trusted analysis tool
+        working-directory: tooling
+        run: |
+          npm ci --ignore-scripts
+          npm run app:build
+      - name: Analyze source snapshots without running proposed code
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          node tooling/packages/app/dist/index.js report --repo source --base "$BASE_SHA" --head "$HEAD_SHA" --title "$PR_TITLE" --out reviewdebt-visual.html
+          node tooling/packages/app/dist/index.js measure --repo source --base "$BASE_SHA" --head "$HEAD_SHA" --title "$PR_TITLE" --out reviewdebt-measurement.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewdebt-visual-report
+          path: |
+            reviewdebt-visual.html
+            reviewdebt-measurement.json
+          retention-days: 7

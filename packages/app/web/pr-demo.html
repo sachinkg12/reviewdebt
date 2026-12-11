@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReviewDebt · Pull request demo</title>
+  <link rel="stylesheet" href="/assets/pr-demo.css"><script src="/assets/pr-demo.js" defer></script>
+</head>
+<body>
+  <div class="preview-banner"><span><b>ReviewDebt preview</b> · Synthetic PR · Nothing posted to GitHub</span><a href="/">Open detailed explorer ↗</a></div>
+  <header class="site-header"><span class="repo-icon">▣</span><span>example-org <span class="slash">/</span> <b>commerce</b></span><span class="public-tag">Example repository</span><div class="header-spacer"></div><span class="opensource">Open source · MIT</span></header>
+  <nav class="repo-nav" aria-label="Repository"><span>⌘ Code</span><span class="selected">⑂ Pull requests <b>1</b></span><span>◉ Actions</span></nav>
+  <main>
+    <section class="pr-heading"><div><h1>Add payment lookup and authorization <span>#42</span></h1><div class="pr-meta"><span class="open-pill">⑂ Open</span><span><b>example-author</b> proposes changes to <code>main</code> from <code>feature/payment-lookup</code></span></div></div></section>
+    <div class="demo-controls"><div><span class="demo-eyebrow">TRY THE WORKFLOW</span><strong>See the review where the PR lives.</strong><p>Switch revisions to simulate a push. One ReviewDebt comment updates in place.</p></div><div class="revision-buttons" role="group" aria-label="Demo revision"><button id="initial" class="active">1 · PR opened</button><button id="followup">2 · Follow-up pushed</button></div></div>
+    <nav class="pr-tabs" aria-label="Pull request views"><button class="active" data-view="conversation">Conversation <span>1</span></button><button data-view="checks">Checks <span>1</span></button><button data-view="files">Files changed <span id="changed-count">3</span></button><span class="diff-total" id="diff-total"></span></nav>
+    <div class="pr-layout">
+      <section id="conversation-view" class="pr-view active"><div class="timeline-note"><span class="timeline-dot">⑂</span><b>example-author</b><span id="activity">opened this pull request</span><code id="head-ref">demo-head</code></div>
+        <article class="bot-comment"><div class="bot-avatar" aria-hidden="true">RD</div><header class="comment-header"><strong>reviewdebt</strong><span class="bot-tag">bot</span><span id="comment-state">commented</span><span class="comment-menu">•••</span></header><div class="comment-body">
+          <div class="review-title"><div><span class="review-label">REVIEWDEBT</span><h2>Understand this change before reviewing it.</h2></div><span id="attention" class="attention">Evidence needed</span></div>
+          <p class="review-intent">Start with the interface change and the caller it affects. Then inspect the new conditions and state below. Every source observation links to a pinned revision.</p>
+          <div class="note"><strong>LLM explanation has not run in this local example.</strong> The Action now supports an optional model review and one consolidated explanation in the PR comment. Enable it with a provider, model, and repository secret; source facts alone are not a semantic review.</div>
+          <div id="summary-metrics" class="summary-metrics"></div>
+          <section id="review-priority" class="review-priority" aria-label="Review priority"></section>
+          <div class="section-heading"><h3>Follow the change through the code</h3><span>select a component or connection</span></div><div id="graph" class="graph"></div><div id="component-shortcuts" class="component-shortcuts" aria-label="Select a component"></div><div class="graph-legend"><span><i class="changed-key"></i> Changed</span><span><i class="context-key"></i> Context</span><span><i class="edge-key"></i> New import</span></div>
+          <p class="note">Arrows show imports. Select a connection to see separately resolved function calls. This preview is interactive; the native GitHub comment uses Mermaid and source links. The downloadable report provides interactive details.</p>
+          <section id="component-detail" class="component-detail" aria-labelledby="detail-title" tabindex="-1"><div id="detail-content"></div></section>
+          <div class="section-heading"><h3>What else needs a decision?</h3><span>observations and review questions</span></div><div id="observations" class="observations"></div>
+          <details><summary>Inspect the changed files and diff evidence <span id="evidence-count"></span></summary><div id="file-evidence"></div></details>
+          <details><summary>How is the review context divided?</summary><div id="context-plan"></div></details>
+          <div class="coverage"><span class="coverage-icon">◷</span><div><strong>Structural analysis ready · Model review not run</strong><p id="coverage-text"></p></div></div>
+          <div class="comment-actions"><a href="/" class="button primary">Explore the detailed graph ↗</a><button id="markdown" class="button">View actual comment Markdown</button></div><p class="comment-footnote">This preview renders the same graph data used by the Action. Heuristic scores and review-time estimates are not validated risk predictions.</p>
+        </div><footer class="comment-footer">✓ One updatable comment <span>Advisory · Human review remains required</span></footer></article>
+        <div class="timeline-end"><span>⊙</span> Additional commits update the existing ReviewDebt comment.</div>
+      </section>
+      <section id="checks-view" class="pr-view"><article class="checks-card"><h2>ReviewDebt / structural analysis</h2><span class="check-status">✓ Analysis generated</span><p>Native GitHub Actions integration can post the component graph and review summary directly to the PR. This local demo has not run a GitHub workflow.</p><div id="checks-details"></div><p class="note">Code tests, runtime checks, and LLM review have not run in this demo. A completed structural analysis is not approval to merge.</p></article></section>
+      <section id="files-view" class="pr-view"><h2>Changed source evidence</h2><p class="muted">These are the synthetic before/after diffs consumed by the engine.</p><div id="full-diffs"></div></section>
+      <aside class="pr-sidebar"><div class="sidebar-block"><h3>Review workflow</h3><ol><li>Open or update a PR</li><li>Index the pinned change</li><li>Plan bounded context</li><li>Update one review comment</li></ol></div><div class="sidebar-block"><h3>ReviewDebt status</h3><p><span class="green-dot"></span> Structural analysis ready</p><p><span class="gray-dot"></span> Model review not run</p><p><span class="gray-dot"></span> CI execution not run</p></div><div class="sidebar-block"><h3>What is real here?</h3><p>The graph, changed-file counts, source excerpts, and request plan come from the working ReviewDebt engine.</p><p>The repository and PR are synthetic. No external comment or model call is made.</p></div><div class="sidebar-block"><h3>Installation shape</h3><p>Add a workflow file to a repository. The Action runs on PR events; the detailed viewer is optional.</p><a id="install" href="#">See workflow example →</a></div></aside>
+    </div>
+  </main>
+  <dialog id="text-dialog"><div class="dialog-heading"><h2 id="dialog-title">Comment Markdown</h2><button id="close-dialog" aria-label="Close">×</button></div><pre id="dialog-content"></pre><button id="copy" class="button">Copy text</button></dialog>
+  <dialog id="source-dialog"><div class="dialog-heading"><h2 id="source-title">Source evidence</h2><button id="close-source" aria-label="Close source">×</button></div><p id="source-ref"></p><div class="source-switch" role="group" aria-label="Source revision"><button data-snapshot="before">Before</button><button data-snapshot="after">After</button></div><pre id="source-code" class="numbered-source"></pre><p class="muted">Pinned synthetic source. Highlighting identifies the selected evidence; this is not an executed trace.</p></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

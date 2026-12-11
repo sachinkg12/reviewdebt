@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "ReviewDebt PR Assistant",
+  "version": "0.1.0",
+  "description": "Understand a selected GitHub pull request through an explicitly connected local review service.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "sidePanel", "scripting", "contextMenus", "nativeMessaging"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Open ReviewDebt for this pull request" },
+  "side_panel": { "default_path": "panel.html" },
+  "incognito": "not_allowed",
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; connect-src 'none'; frame-src 'none'; base-uri 'none'"
+  }
+}

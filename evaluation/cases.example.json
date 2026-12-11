@@ -1,0 +1,11 @@
+[
+  {
+    "id": "local-change",
+    "repo": ".",
+    "base": "HEAD^",
+    "head": "HEAD",
+    "title": "Inspect the latest committed change",
+    "description": "Replace these revisions and expected findings with a documented evaluation case.",
+    "expectedStaticFindings": []
+  }
+]

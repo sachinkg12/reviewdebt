@@ -1,0 +1,66 @@
+# Opt-in consumer template. Replace the Action placeholder with a reviewed commit.
+# State contains source and model output. Enable only on trusted repository branches.
+name: ReviewDebt with retained state
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+  pull_request_review_comment:
+    types: [created, edited, deleted]
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+concurrency:
+  group: reviewdebt-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  review:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch proposed source as data
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch --no-tags origin "refs/pull/${PR_NUMBER}/head"
+      - uses: actions/cache/restore@v4
+        with:
+          path: .reviewdebt-cache
+          key: reviewdebt-v2-${{ github.repository_id }}-pr-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            reviewdebt-v2-${{ github.repository_id }}-pr-${{ github.event.pull_request.number }}-
+      - uses: sachinkg12/reviewdebt@review-det
+        with:
+          mode: contextual
+          persist-state: 'true'
+          tracking-collect-reviews: 'true'
+          state-directory: .reviewdebt-cache
+          llm-provider: ${{ vars.REVIEWDEBT_PROVIDER || 'off' }}
+          llm-model: ${{ vars.REVIEWDEBT_MODEL }}
+          llm-api-key: ${{ secrets.REVIEWDEBT_API_KEY }}
+      - uses: actions/cache/save@v4
+        if: success()
+        with:
+          path: .reviewdebt-cache
+          key: reviewdebt-v2-${{ github.repository_id }}-pr-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reviewdebt-review
+          path: |
+            reviewdebt.md
+            reviewdebt.json
+            reviewdebt-analysis.json
+            reviewdebt-visual.html
+# The trusted base checkout is never replaced by PR code, and no PR script runs.
+# Rewritten branch history requires a new review scope rather than claiming old findings resolved.

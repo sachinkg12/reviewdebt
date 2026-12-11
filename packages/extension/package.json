@@ -1,0 +1,8 @@
+{
+  "name": "@reviewdebt/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "build": "node scripts/build.mjs" }
+}

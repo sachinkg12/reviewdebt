@@ -1,0 +1,13 @@
+import { registerEvidenceCommands } from './commands/evidence.js';
+import { registerRepositoryCommands } from './commands/repository.js';
+import { registerTrackingCommands } from './commands/tracking.js';
+import { Command } from 'commander';
+import { registerReviewCommands } from './commands/review.js';
+import { registerEvaluationCommands } from './commands/evaluate.js';
+import { registerStateCommands } from './commands/state.js';
+import { registerPreviewCommands } from './commands/preview.js';
+import { registerNativeCommands } from './commands/native.js';
+import { registerDoctorCommands } from './commands/doctor.js';
+const program = new Command().name('reviewdebt-app').description('Contextual code-change analysis. The original deterministic scanner remains a separate CLI.');
+for (const register of [registerEvidenceCommands, registerRepositoryCommands, registerTrackingCommands, registerReviewCommands, registerEvaluationCommands, registerPreviewCommands, registerStateCommands, registerNativeCommands, registerDoctorCommands]) register(program);
+program.parseAsync().catch((error) => { console.error(`ReviewDebt: ${error instanceof Error ? error.message : String(error)}`); process.exitCode = 1; });

@@ -1,0 +1,49 @@
+# Repo CI for the ReviewDebt monorepo itself. Verifies the nine
+# workspaces build, test, and the generated JSON schema stays in sync
+# with the TypeScript source.
+
+name: ci
+
+on:
+  push:
+    branches: [main, review-det]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build all workspaces
+        run: npm run build
+
+      - name: Verify types and packaged entry points
+        run: |
+          npm run typecheck
+          node packages/app/dist/index.js --help
+          NODE_ENV=test node packages/github-action/dist/index.js
+
+      - name: Run test suite
+        run: npm test
+
+      - name: Verify cross-process review and conversation state
+        run: |
+          npm run smoke:review
+          npm run smoke:chat
+
+      - name: Verify source retrieval
+        run: npm run benchmark:context
+
+      - name: Verify generated JSON schema matches the TypeScript source
+        run: npm run schema:check

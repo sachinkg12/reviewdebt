@@ -1,0 +1,13 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/core" },
+    { "path": "./packages/reporters" },
+    { "path": "./packages/cli" },
+    { "path": "./packages/fixtures" },
+    { "path": "./packages/github-action" },
+    { "path": "./packages/graph" },
+    { "path": "./packages/analysis" },
+    { "path": "./packages/app" }
+  ]
+}

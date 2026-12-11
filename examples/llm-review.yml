@@ -1,0 +1,46 @@
+# Consumer template: replace the action repository and reviewed commit SHA after publishing.
+# Set repository variables REVIEWDEBT_PROVIDER (openai or anthropic) and REVIEWDEBT_MODEL.
+# Store the corresponding provider key in the REVIEWDEBT_API_KEY Actions secret.
+name: ReviewDebt semantic review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+concurrency:
+  group: reviewdebt-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Explain the pull request
+        id: review
+        uses: sachinkg12/reviewdebt@review-det
+        with:
+          mode: contextual
+          llm-provider: ${{ vars.REVIEWDEBT_PROVIDER || 'off' }}
+          llm-model: ${{ vars.REVIEWDEBT_MODEL }}
+          llm-api-key: ${{ secrets.REVIEWDEBT_API_KEY }}
+          llm-max-requests: '12'
+          llm-input-bytes: '32000'
+          comment-mode: upsert
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reviewdebt-review
+          path: |
+            reviewdebt.md
+            reviewdebt.json
+            reviewdebt-analysis.json
+            reviewdebt-visual.html
+          retention-days: 7
+# Fork PRs retain structural analysis; model execution is explicitly skipped.
+# The comment is updated on a push; the HTML is optional and is never hosted by ReviewDebt.

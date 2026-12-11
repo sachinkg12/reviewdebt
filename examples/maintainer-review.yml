@@ -1,0 +1,55 @@
+# Consumer template. Replace the action reference with a reviewed immutable commit.
+# The workflow is manually started from the trusted default branch.
+name: ReviewDebt maintainer review
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 'PR number to analyze, including a fork PR'
+        required: true
+        type: string
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+concurrency:
+  group: reviewdebt-${{ inputs.pr }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch proposed source as Git data
+        env:
+          PR_NUMBER: ${{ inputs.pr }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch --no-tags origin "refs/pull/${PR_NUMBER}/head"
+      - name: Explain the requested PR
+        uses: sachinkg12/reviewdebt@review-det
+        with:
+          mode: contextual
+          pr-number: ${{ inputs.pr }}
+          llm-provider: ${{ vars.REVIEWDEBT_PROVIDER || 'off' }}
+          llm-model: ${{ vars.REVIEWDEBT_MODEL }}
+          llm-api-key: ${{ secrets.REVIEWDEBT_API_KEY }}
+          llm-max-requests: '12'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reviewdebt-review
+          path: |
+            reviewdebt.md
+            reviewdebt.json
+            reviewdebt-analysis.json
+            reviewdebt-visual.html
+# No step checks out, installs dependencies from, or executes the proposed revision.
+# Read the PR and choose the provider before dispatch: excerpts can contain private data.

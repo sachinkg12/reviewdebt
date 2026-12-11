@@ -1,0 +1,11 @@
+import { mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const root = new URL('../', import.meta.url), dist = new URL('dist/', root);
+await rm(dist, { recursive: true, force: true }); await mkdir(dist, { recursive: true });
+for (const name of ['background.js', 'selection.js', 'panel.js', 'panel.html', 'panel.css']) await copyFile(new URL('src/' + name, root), new URL(name, dist));
+await copyFile(new URL('manifest.json', root), new URL('manifest.json', dist));
+for (const name of ['chat.js', 'style.css', 'review-workspace.js', 'review-workspace.css']) await copyFile(new URL('../app/web/' + name, root), new URL(name, dist));
+const manifest = JSON.parse(await readFile(new URL('manifest.json', dist), 'utf8'));
+if (manifest.host_permissions || manifest.content_scripts || manifest.permissions.includes('storage')) throw new Error('Unexpected persistent site/storage permission in extension build.');
+await writeFile(new URL('BUILD-NOTES.txt', dist), 'Local unpacked build. Not installed, published, store-approved or independently security-assessed. Read README.md before use.\n');
+console.log('Prepared local unpacked extension: ' + fileURLToPath(dist));

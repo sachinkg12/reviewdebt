@@ -1,0 +1,163 @@
+name: 'ReviewDebt review burden'
+description: 'Measure deterministic review burden and evidence gaps; optional contextual mode is configured separately.'
+author: 'Sachin Gupta'
+branding:
+  icon: 'activity'
+  color: 'gray-dark'
+
+inputs:
+  tracking-coverage:
+    description: 'Optional LCOV path from a trusted CI step; never executes PR code'
+    required: false
+  tracking-coverage-root:
+    description: 'Explicit trusted build prefix for absolute LCOV paths'
+    required: false
+  tracking-coverage-complete:
+    description: 'Producer explicitly declares complete coverage-report scope; uninstrumented executable source remains uncertain'
+    default: 'false'
+  tracking-collect-reviews:
+    description: 'Read bounded current-head inline review comments; approvals do not credit every line'
+    default: 'false'
+  tracking-evidence:
+    description: 'Optional trusted-workflow JSON path for exact-head/source-bound attribution, review and LCOV evidence; never take this path from PR content'
+    required: false
+  comment-author:
+    description: 'Expected GitHub comment author login; override for a custom authenticated bot or user token.'
+    default: 'github-actions[bot]'
+  check-run:
+    description: 'Create an advisory Check Run with source annotations when contextual analysis is available. Requires checks: write.'
+    default: 'true'
+  check-max-annotations:
+    description: 'Maximum head-source annotations; full findings remain in artifacts.'
+    default: '200'
+  token-counter:
+    description: 'bytes, cl100k_base or o200k_base. Exact selected text encoding does not include provider framing.'
+    default: 'bytes'
+  cache-max-bytes:
+    description: 'Automatic local state byte limit; PR history remains protected.'
+    default: '512000000'
+  cache-max-age-days:
+    description: 'Maximum cache age; PR history remains protected.'
+    default: '30'
+  pr-number:
+    description: 'Explicit PR number for a maintainer-triggered workflow_dispatch. Ignored for pull_request.'
+  mode:
+    description: 'legacy (deterministic review burden) | contextual (change understanding) | both'
+    default: 'legacy'
+  github-token:
+    description: 'GitHub token used for Octokit reads and optional PR comment.'
+    required: true
+    default: ${{ github.token }}
+  base-ref:
+    description: 'Base ref (defaults to PR base).'
+    required: false
+  head-ref:
+    description: 'Head ref (defaults to PR head).'
+    required: false
+  fail-on-score-above:
+    description: 'Fail the job if ReviewDebt score exceeds this value. Empty = advisory.'
+    required: false
+    default: ''
+  comment:
+    description: 'Whether to post or update a PR comment.'
+    required: false
+    default: 'true'
+  comment-mode:
+    description: 'upsert | append | off'
+    required: false
+    default: 'upsert'
+  config-path:
+    description: 'Path to .reviewdebt.yml.'
+    required: false
+    default: '.reviewdebt.yml'
+  output-json:
+    description: 'JSON output file path.'
+    required: false
+    default: 'reviewdebt.json'
+  output-markdown:
+    description: 'Markdown output file path.'
+    required: false
+    default: 'reviewdebt.md'
+  visual:
+    description: 'Include the component graph and write detailed visual reports. Requires a Git checkout.'
+    default: 'true'
+  repository-path:
+    description: 'Path to the source checkout. The Action reads it without executing proposed code.'
+    default: '.'
+  output-visual-json:
+    description: 'Full graph, context plan, and source evidence output.'
+    default: 'reviewdebt-analysis.json'
+  output-visual-html:
+    description: 'Optional offline interactive viewer output.'
+    default: 'reviewdebt-visual.html'
+
+
+  llm-provider:
+    description: 'off | openai | anthropic | local. Explicitly enables sending source excerpts to that provider.'
+    default: 'off'
+  llm-model:
+    description: 'Exact model identifier configured by the repository owner; no model is guessed.'
+  llm-api-key:
+    description: 'Provider API key, supplied from a GitHub Actions secret. Not needed for a local model.'
+  llm-endpoint:
+    description: 'OpenAI-compatible local-model base URL, reachable from the runner. Used only with local.'
+  llm-max-requests:
+    description: 'Maximum new model calls per run, including synthesis. Partial coverage is reported explicitly.'
+    default: '12'
+  llm-input-bytes:
+    description: 'Maximum serialized evidence bytes per model request, excluding instructions and output.'
+    default: '32000'
+
+  persist-state:
+    description: 'Persist content-addressed source, syntax facts, model results, and run checkpoints.'
+    default: 'true'
+  state-directory:
+    description: 'Local state directory. Retain this directory between jobs to resume; it contains source-derived data.'
+    default: '.reviewdebt-cache'
+  review-strategy:
+    description: 'Registered strategy: dependencies or diff-only.'
+    default: 'dependencies'
+  max-source-files:
+    description: 'Maximum eligible source paths per snapshot; omissions remain explicit.'
+    default: '20000'
+  max-source-bytes:
+    description: 'Maximum total source bytes per snapshot.'
+    default: '128000000'
+  llm-max-input-tokens:
+    description: 'Optional maximum full-prompt token count from the configured counter; default counter is a conservative estimate.'
+  llm-max-output-tokens:
+    description: 'Maximum output tokens per attempt, including synthesis.'
+    default: '2000'
+  llm-max-cost-usd:
+    description: 'Optional estimated dollar cap. Requires explicit input/output prices; no prices are guessed.'
+  llm-input-price:
+    description: 'Configured USD per million input tokens.'
+  llm-output-price:
+    description: 'Configured USD per million output tokens.'
+  llm-duration-seconds:
+    description: 'Total model-review duration limit; accepted work is retained for resume.'
+    default: '1200'
+
+outputs:
+  check-status:
+    description: 'created | unavailable | disabled. Check conclusions remain advisory.'
+  score:
+    description: 'The ReviewDebt score (0..100).'
+  admissibility:
+    description: 'The admissibility band.'
+  review-minutes:
+    description: 'Estimated review minutes.'
+  visual-status:
+    description: 'available | unavailable | disabled'
+  visual-json:
+    description: 'Detailed JSON report path when visual analysis succeeds.'
+  visual-html:
+    description: 'Offline interactive report path when viewer assets are available.'
+
+  llm-status:
+    description: 'disabled | skipped | unavailable | partial | complete. Complete means processing, not correctness.'
+  legacy-status:
+    description: 'enabled | disabled. Legacy score outputs are empty when disabled.'
+runs:
+  using: 'node24'
+  main: 'dist/index.js'

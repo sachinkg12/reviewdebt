@@ -1,0 +1,2 @@
+packages/github-action/dist/** linguist-generated=true
+schemas/reviewdebt-report.schema.json linguist-generated=true

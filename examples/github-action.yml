@@ -1,0 +1,36 @@
+# Consumer workflow template. Replace the action placeholder after ReviewDebt is published.
+# Use a reviewed commit SHA. No npm install, application server, or checkout-code execution is needed.
+name: ReviewDebt
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+concurrency:
+  group: reviewdebt-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  reviewdebt:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: sachinkg12/reviewdebt@review-det
+        with:
+          mode: both
+          visual: 'true'
+          comment-mode: upsert
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reviewdebt-report
+          path: |
+            reviewdebt.json
+            reviewdebt.md
+            reviewdebt-analysis.json
+            reviewdebt-visual.html
+          retention-days: 7

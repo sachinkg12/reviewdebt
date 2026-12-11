@@ -1,0 +1,9 @@
+{
+  "name": "@reviewdebt/app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "reviewdebt-app": "dist/index.js" },
+  "scripts": { "build": "tsup && tsc --noEmit", "start": "node dist/index.js" },
+  "dependencies": { "@reviewdebt/analysis": "*", "@reviewdebt/core": "*", "@reviewdebt/graph": "*", "@reviewdebt/reporters": "*", "commander": "^12.1.0" }
+}

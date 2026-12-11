@@ -1,0 +1,20 @@
+[
+  {
+    "id": "current-repository",
+    "repo": ".",
+    "target": { "kind": "snapshot", "ref": "HEAD" },
+    "selection": "Local setup example; pin the resolved commit before repeatable runs",
+    "split": "development",
+    "group": "reviewdebt",
+    "cacheCondition": "cold"
+  },
+  {
+    "id": "direct-commit-history",
+    "repo": ".",
+    "target": { "kind": "history", "to": "HEAD", "maxCommits": 10 },
+    "selection": "First-parent activity without PR metadata",
+    "split": "development",
+    "group": "reviewdebt",
+    "cacheCondition": "cold"
+  }
+]

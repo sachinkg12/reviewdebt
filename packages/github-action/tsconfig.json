@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist-ts",
+    "rootDir": "./src",
+    "composite": true,
+    "noEmit": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["src/**/*.test.ts"],
+  "references": [
+    { "path": "../core" },
+    { "path": "../graph" },
+    { "path": "../analysis" },
+    { "path": "../reporters" }
+  ]
+}

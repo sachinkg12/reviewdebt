@@ -1,0 +1,325 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Markdown snapshots — all fixture scenarios > 01-small-safe-tested matches snapshot 1`] = `
+"<!-- reviewdebt-report -->
+
+**ReviewDebt: 0 / 100 — Low review burden**
+
+Estimated human review effort: 6 minutes
+
+### Why
+_None._
+
+### Reviewer focus
+_None._
+
+### Author next actions
+_None._
+
+<details><summary>Score breakdown</summary>
+
+_No checks fired._
+
+</details>
+
+<!-- reviewdebt-report -->
+"
+`;
+
+exports[`Markdown snapshots — all fixture scenarios > 02-ai-broad-rewrite matches snapshot 1`] = `
+"<!-- reviewdebt-report -->
+
+**ReviewDebt: 60 / 100 — Needs evidence**
+
+Estimated human review effort: 86 minutes
+
+### Why
+1. PR is large — review will take longer.
+2. Claims in the PR description are not supported by visible evidence.
+3. Source changed but no tests were added or updated.
+4. PR has soft indicators of AI-assisted authorship. This is informational only — not a definitive claim, and not a penalty on its own.
+
+### Reviewer focus
+- Sample a few representative files first; ask the author to split if scope is unclear.
+- Verify or push back on the claims before approving.
+- Ask the author to attach test evidence.
+- Ask the author to confirm tests exercise the new behavior end-to-end.
+
+### Author next actions
+- If multiple unrelated changes are bundled, consider splitting the PR.
+- Either back up the claim with evidence or remove it from the description.
+- Add or update tests for the changed behavior.
+- Add tests that exercise the new behavior, or link to existing coverage.
+
+<details><summary>Score breakdown</summary>
+
+| Check | Raw | Applied | Capped | Severity |
+|---|---:|---:|:---:|---|
+| Diff size | 25 | 25 | no | high |
+| Claim/evidence mismatch | 18 | 18 | no | high |
+| Missing test evidence | 12 | 12 | no | medium |
+| AI-generation indicators | 5 | 5 | no | medium |
+
+</details>
+
+<!-- reviewdebt-report -->
+"
+`;
+
+exports[`Markdown snapshots — all fixture scenarios > 03-source-no-tests matches snapshot 1`] = `
+"<!-- reviewdebt-report -->
+
+**ReviewDebt: 12 / 100 — Low review burden**
+
+Estimated human review effort: 16 minutes
+
+### Why
+1. Source changed but no tests were added or updated.
+
+### Reviewer focus
+- Ask the author to attach test evidence.
+
+### Author next actions
+- Add or update tests for the changed behavior.
+
+<details><summary>Score breakdown</summary>
+
+| Check | Raw | Applied | Capped | Severity |
+|---|---:|---:|:---:|---|
+| Missing test evidence | 12 | 12 | no | medium |
+
+</details>
+
+<!-- reviewdebt-report -->
+"
+`;
+
+exports[`Markdown snapshots — all fixture scenarios > 04-dep-lockfile matches snapshot 1`] = `
+"<!-- reviewdebt-report -->
+
+**ReviewDebt: 23 / 100 — Low review burden**
+
+Estimated human review effort: 31 minutes
+
+### Why
+1. Dependency manifests or lockfiles changed.
+2. Claims in the PR description are not supported by visible evidence.
+3. PR is large — review will take longer.
+
+### Reviewer focus
+- Verify the dependency change is intentional and run dependency-review tooling separately.
+- Verify or push back on the claims before approving.
+- Sample a few representative files first; ask the author to split if scope is unclear.
+
+### Author next actions
+- Explain why the dependency change is needed and whether it changes runtime behavior.
+- Either back up the claim with evidence or remove it from the description.
+- If multiple unrelated changes are bundled, consider splitting the PR.
+
+<details><summary>Score breakdown</summary>
+
+| Check | Raw | Applied | Capped | Severity |
+|---|---:|---:|:---:|---|
+| Dependency change | 8 | 8 | no | medium |
+| Claim/evidence mismatch | 6 | 6 | no | medium |
+| Diff size | 9 | 9 | no | low |
+
+</details>
+
+<!-- reviewdebt-report -->
+"
+`;
+
+exports[`Markdown snapshots — all fixture scenarios > 05-config-infra matches snapshot 1`] = `
+"<!-- reviewdebt-report -->
+
+**ReviewDebt: 29 / 100 — Normal review**
+
+Estimated human review effort: 30 minutes
+
+### Why
+1. PR touches 3 risky path categories.
+2. CI did not pass cleanly (status: pending).
+3. Claims in the PR description are not supported by visible evidence.
+
+### Reviewer focus
+- Review risky-category changes first.
+- Wait for CI to complete before merging.
+- Verify or push back on the claims before approving.
+
+### Author next actions
+- Call out why the risky-category change is needed and how it was validated.
+- Wait for the pipeline to finish.
+- Either back up the claim with evidence or remove it from the description.
+
+<details><summary>Score breakdown</summary>
+
+| Check | Raw | Applied | Capped | Severity |
+|---|---:|---:|:---:|---|
+| Risky paths | 15 | 15 | no | high |
+| CI confidence | 8 | 8 | no | medium |
+| Claim/evidence mismatch | 6 | 6 | no | medium |
+
+</details>
+
+<!-- reviewdebt-report -->
+"
+`;
+
+exports[`Markdown snapshots — all fixture scenarios > 06-claim-mismatch matches snapshot 1`] = `
+"<!-- reviewdebt-report -->
+
+**ReviewDebt: 12 / 100 — Low review burden**
+
+Estimated human review effort: 16 minutes
+
+### Why
+1. Claims in the PR description are not supported by visible evidence.
+
+### Reviewer focus
+- Verify or push back on the claims before approving.
+
+### Author next actions
+- Either back up the claim with evidence or remove it from the description.
+
+<details><summary>Score breakdown</summary>
+
+| Check | Raw | Applied | Capped | Severity |
+|---|---:|---:|:---:|---|
+| Claim/evidence mismatch | 12 | 12 | no | high |
+
+</details>
+
+<!-- reviewdebt-report -->
+"
+`;
+
+exports[`Markdown snapshots — all fixture scenarios > 07-public-api matches snapshot 1`] = `
+"<!-- reviewdebt-report -->
+
+**ReviewDebt: 18 / 100 — Low review burden**
+
+Estimated human review effort: 15 minutes
+
+### Why
+1. PR changes public API surface.
+2. Claims in the PR description are not supported by visible evidence.
+
+### Reviewer focus
+- Verify backwards compatibility and that downstream consumers are notified.
+- Verify or push back on the claims before approving.
+
+### Author next actions
+- Document the API change and the compatibility story in the PR body.
+- Either back up the claim with evidence or remove it from the description.
+
+<details><summary>Score breakdown</summary>
+
+| Check | Raw | Applied | Capped | Severity |
+|---|---:|---:|:---:|---|
+| Public API change | 15 | 15 | no | high |
+| Claim/evidence mismatch | 3 | 3 | no | medium |
+
+</details>
+
+<!-- reviewdebt-report -->
+"
+`;
+
+exports[`Markdown snapshots — all fixture scenarios > 08-ci-unavailable-local matches snapshot 1`] = `
+"<!-- reviewdebt-report -->
+
+**ReviewDebt: 0 / 100 — Low review burden**
+
+Estimated human review effort: 6 minutes
+
+### Why
+_None._
+
+### Reviewer focus
+_None._
+
+### Author next actions
+_None._
+
+<details><summary>Score breakdown</summary>
+
+_No checks fired._
+
+</details>
+
+<!-- reviewdebt-report -->
+"
+`;
+
+exports[`Markdown snapshots — all fixture scenarios > 09-ai-likely-pr matches snapshot 1`] = `
+"<!-- reviewdebt-report -->
+
+**ReviewDebt: 5 / 100 — Low review burden**
+
+Estimated human review effort: 14 minutes
+
+### Why
+1. PR touches 1 risky path category.
+
+### Reviewer focus
+- Review risky-category changes first.
+
+### Author next actions
+- Call out why the risky-category change is needed and how it was validated.
+
+<details><summary>Score breakdown</summary>
+
+| Check | Raw | Applied | Capped | Severity |
+|---|---:|---:|:---:|---|
+| Risky paths | 5 | 5 | no | medium |
+
+</details>
+
+<!-- reviewdebt-report -->
+"
+`;
+
+exports[`Markdown snapshots — all fixture scenarios > 10-high-risk-migration matches snapshot 1`] = `
+"<!-- reviewdebt-report -->
+
+**ReviewDebt: 58 / 100 — Needs evidence**
+
+Estimated human review effort: 42 minutes
+
+### Why
+1. CI did not pass cleanly (status: failed).
+2. PR changes public API surface.
+3. Source changed but no tests were added or updated.
+4. PR touches 2 risky path categories.
+5. Claims in the PR description are not supported by visible evidence.
+
+### Reviewer focus
+- Block on a green CI before reviewing.
+- Verify backwards compatibility and that downstream consumers are notified.
+- Ask the author to attach test evidence.
+- Review risky-category changes first.
+- Verify or push back on the claims before approving.
+
+### Author next actions
+- Fix the failing tests or CI checks.
+- Document the API change and the compatibility story in the PR body.
+- Add or update tests for the changed behavior.
+- Call out why the risky-category change is needed and how it was validated.
+- Either back up the claim with evidence or remove it from the description.
+
+<details><summary>Score breakdown</summary>
+
+| Check | Raw | Applied | Capped | Severity |
+|---|---:|---:|:---:|---|
+| CI confidence | 20 | 20 | no | high |
+| Public API change | 10 | 10 | no | high |
+| Missing test evidence | 12 | 12 | no | medium |
+| Risky paths | 10 | 10 | no | medium |
+| Claim/evidence mismatch | 6 | 6 | no | medium |
+
+</details>
+
+<!-- reviewdebt-report -->
+"
+`;

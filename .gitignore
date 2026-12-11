@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+
+# Test coverage
+coverage/
+
+# Build outputs (NOTE: packages/github-action/dist is intentionally committed)
+packages/cli/dist/
+packages/core/dist/
+packages/reporters/dist/
+packages/fixtures/dist/
+packages/graph/dist/
+packages/analysis/dist/
+packages/app/dist/
+packages/extension/dist/
+build/
+.reviewdebt-cache/
+.reviewdebt-private/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Local files excluded from this code distribution
+/docs/
+/private/
+/.agents/
+/.codex/
+/.aws/
+*.[mM][dD]
+*.markdown
+!/README.md
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.xlsx
+*.tar
+*.tar.gz
+*.tgz
